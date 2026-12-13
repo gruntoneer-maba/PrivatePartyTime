@@ -1,0 +1,18 @@
+Private Party Time includes the following third-party components.
+
+qrcode (node-qrcode) - MIT License - Copyright (c) 2012 Ryan Day
+  https://github.com/soldair/node-qrcode
+
+jsQR - Apache License 2.0 - Copyright Cosmo Wolfe
+  https://github.com/cozmo/jsQR
+
+Bodoni Moda font - SIL Open Font License 1.1 - Copyright Owen Earl (indestructible type*)
+  https://github.com/indestructible-type/Bodoni
+
+Manrope font - SIL Open Font License 1.1 - Copyright Mikhail Sharanda
+  https://github.com/sharanda/manrope
+
+Fontsource packages - MIT License - Fontsource contributors
+  https://fontsource.org
+
+Build tools (not shipped in the app): Vite (MIT), vite-plugin-singlefile (MIT).
