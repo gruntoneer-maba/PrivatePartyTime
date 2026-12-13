@@ -2,6 +2,24 @@
 // Small UI helpers shared by every screen.
 import { t, locale } from './i18n/index.js';
 import { business } from './store.js';
+import { Capacitor } from '@capacitor/core';
+import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
+
+// True inside the Android app. Downloads and printing don't exist in the
+// app's web view, so files go to the share sheet instead.
+export const isNative = Capacitor.isNativePlatform();
+
+async function shareFile(filename, data, encoding) {
+  const { uri } = await Filesystem.writeFile({ path: filename, data, directory: Directory.Cache, ...(encoding ? { encoding } : {}) });
+  await Share.share({ title: filename, files: [uri] });
+}
+
+export async function shareText(title, text) {
+  if (isNative) { await Share.share({ title, text }); return true; }
+  if (navigator.share) { await navigator.share({ title, text }); return true; }
+  return false;
+}
 
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -68,7 +86,13 @@ export function confirmDialog(message, confirmLabel, danger = true) {
   });
 }
 
-export function download(filename, href) {
+export async function download(filename, href) {
+  if (isNative) {
+    const b64 = href.startsWith('data:') ? href.split(',')[1]
+      : await fetch(href).then((r) => r.blob()).then((b) => new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.readAsDataURL(b); }));
+    try { await shareFile(filename, b64); } catch { /* share cancelled */ }
+    return;
+  }
   const a = document.createElement('a');
   a.href = href;
   a.download = filename;
@@ -76,7 +100,8 @@ export function download(filename, href) {
   a.click();
   a.remove();
 }
-export function downloadText(filename, text, type = 'text/plain') {
+export async function downloadText(filename, text, type = 'text/plain') {
+  if (isNative) { try { await shareFile(filename, text, Encoding.UTF8); } catch { /* share cancelled */ } return; }
   const url = URL.createObjectURL(new Blob([text], { type }));
   download(filename, url);
   setTimeout(() => URL.revokeObjectURL(url), 5000);

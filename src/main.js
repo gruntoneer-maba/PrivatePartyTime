@@ -16,7 +16,7 @@ import { pack, unpack, bookingToWire, wireToBooking, menuToWire, wireToMenu } fr
 import { qrSvg, qrPng } from './qr.js';
 import { hashPin, newSalt, encryptBackup, decryptBackup } from './secure.js';
 import { startScanner, scanImageFile } from './scanner.js';
-import { $, $$, esc, money, longDate, dayParts, endTime, isoDay, toast, confirmDialog, download, downloadText, copy, icon } from './ui.js';
+import { $, $$, esc, money, longDate, dayParts, endTime, isoDay, toast, confirmDialog, download, downloadText, copy, icon, isNative, shareText } from './ui.js';
 
 const app = document.getElementById('app');
 let officeUnlocked = false;
@@ -318,7 +318,7 @@ async function viewCard(id) {
 
   $('#save-qr').onclick = async () => download(`${b.id}.png`, await qrPng(link));
   $('#share').onclick = async () => {
-    if (navigator.share) { try { await navigator.share({ title: `${biz.name} ${b.id}`, text: msg }); } catch { /* cancelled */ } } else copy(link);
+    try { if (!(await shareText(`${biz.name} ${b.id}`, msg))) copy(link); } catch { /* cancelled */ }
   };
 }
 
@@ -591,13 +591,13 @@ async function qrScreen({ title, heading, sub, link, back, file }) {
       <div class="qs-code">${svg}</div>
     </section>
     <div class="actions no-print">
-      <button class="btn primary" id="print">${icon.print}${esc(t('poster.print'))}</button>
+      ${isNative ? '' : `<button class="btn primary" id="print">${icon.print}${esc(t('poster.print'))}</button>`}
       <div class="actions-row">
         <button class="btn ghost" id="png">${icon.download}${esc(t('tab.saveImage'))}</button>
         <button class="btn ghost" id="copy">${icon.link}${esc(t('common.copyLink'))}</button>
       </div>
     </div>`, { title, back, tab: 'office' });
-  $('#print').onclick = () => window.print();
+  if ($('#print')) $('#print').onclick = () => window.print();
   $('#png').onclick = async () => download(file, await qrPng(link));
   $('#copy').onclick = () => copy(link);
 }

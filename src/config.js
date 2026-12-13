@@ -17,8 +17,9 @@ export const BUSINESS = {
 };
 
 export const APP = {
-  version: '1.0.0',
-  build: 1,
+  // Filled in at build time (CI passes VERSION_NAME and VERSION_CODE).
+  version: __APP_VERSION__,
+  build: __APP_BUILD__,
   supportEmail: 'support@cybercorvus.ie',
   privacyUrl: '#/privacy',
 };

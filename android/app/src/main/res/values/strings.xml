@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Private Party Time</string>
+    <string name="title_activity_main">Private Party Time</string>
+    <string name="package_name">ie.cybercorvus.privatepartytime</string>
+    <string name="custom_url_scheme">ie.cybercorvus.privatepartytime</string>
+</resources>

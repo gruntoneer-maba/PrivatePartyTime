@@ -73,3 +73,9 @@ CodeQL runs on every push, pull request and weekly. Data from links and QR codes
 ## Licence
 
 Proprietary. See `LICENSE` and `THIRD_PARTY_NOTICES`.
+
+## Android APK
+
+`.github/workflows/android.yml` builds an APK on every push to `main` or `booking-app` and attaches it to the workflow run (Actions > Android APK > Artifacts). Each build's `versionCode` is the run number, so newer builds install over older ones.
+
+To make updates install without uninstalling, create one release keystore and add it as repository secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`). Keep a copy of the keystore and passwords outside GitHub: without them you can never ship an update to installed apps. Until the secrets exist, APKs are debug-signed and each new build needs the old one uninstalled first.

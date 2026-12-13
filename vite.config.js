@@ -6,5 +6,9 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 export default defineConfig({
   base: './',
   plugins: [viteSingleFile()],
+  define: {
+    __APP_VERSION__: JSON.stringify(process.env.VERSION_NAME || process.env.npm_package_version || '1.0.0'),
+    __APP_BUILD__: JSON.stringify(Number(process.env.VERSION_CODE || 1)),
+  },
   build: { target: 'es2020', assetsInlineLimit: 100000000 },
 });
